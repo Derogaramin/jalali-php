@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../bootstrap.php';
 
+use Jalali\Facade\Jalali;
 use Jalali\Wordifier\JalaliWordifier;
 use Jalali\Wordifier\WordType;
 
