@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jalali — API Reference</title>
+<style>
+:root {
+  --bg: #fafafa;
+  --fg: #1a1a1a;
+  --accent: #007a5a;
+  --code-bg: #f3f3f3;
+  --border: #e0e0e0;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.6;
+}
+header.top {
+  background: var(--accent);
+  color: white;
+  padding: 2rem;
+}
+header.top h1 { margin: 0; font-size: 1.8rem; }
+header.top p { margin: 0.5rem 0 0; opacity: 0.9; }
+.container {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+nav.side ul { list-style: none; padding: 0; }
+nav.side a {
+  display: block;
+  padding: 0.4rem 0.6rem;
+  text-decoration: none;
+  color: var(--fg);
+  border-radius: 4px;
+}
+nav.side a:hover { background: var(--code-bg); }
+.group { margin-bottom: 3rem; }
+.group > h2 {
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  font-size: 1.4rem;
+}
+.class-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+}
+.class-card header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  display: inline;
+}
+.class-card .fqcn {
+  display: block;
+  font-family: 'SF Mono', Consolas, monospace;
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 0.2rem;
+}
+.kind {
+  font-size: 0.7rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  margin-left: 0.5rem;
+  font-weight: normal;
+  vertical-align: middle;
+}
+.kind-class, .kind-abstract-class { background: #e3f2fd; color: #1565c0; }
+.kind-interface { background: #fff3e0; color: #e65100; }
+.kind-trait { background: #f3e5f5; color: #6a1b9a; }
+.kind-backed-enum { background: #e8f5e9; color: #2e7d32; }
+.summary {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 0.5rem 0;
+}
+.methods, .cases {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+.methods li, .cases li {
+  padding: 0.3rem 0;
+  border-bottom: 1px dashed var(--border);
+  font-family: 'SF Mono', Consolas, monospace;
+  font-size: 0.85rem;
+}
+.methods h4, .cases h4 {
+  margin: 1rem 0 0.3rem 0;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+footer.bottom {
+  text-align: center;
+  padding: 2rem;
+  color: #888;
+  font-size: 0.85rem;
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Jalali — API Reference</h1>
+  <p>59 classes / interfaces / traits / enums · 223 public methods · 0 enum cases · PHP 8.4 · zero dependencies</p>
+</header>
+<div class="container">
+  <nav class="side">
+    <ul><li><a href="#group-application">Application</a></li><li><a href="#group-calendar">Calendar</a></li><li><a href="#group-container">Container</a></li><li><a href="#group-controllers">Controllers</a></li><li><a href="#group-converter">Converter</a></li><li><a href="#group-event">Event</a></li><li><a href="#group-exception">Exception</a></li><li><a href="#group-facade">Facade</a></li><li><a href="#group-formatter">Formatter</a></li><li><a href="#group-localization">Localization</a></li><li><a href="#group-models">Models</a></li><li><a href="#group-traits">Traits</a></li><li><a href="#group-validator">Validator</a></li><li><a href="#group-views">Views</a></li><li><a href="#group-wordifier">Wordifier</a></li></ul>
+  </nav>
+  <main>
+<section class="group" id="group-application">
+  <h2>Application</h2>
+  <section class="class-card" id="Jalali\Application\Application">
+  <header>
+    <h3>Application <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Application\Application</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(?Jalali\Container\ContainerInterface $container = NULL)</code></li><li><code>container(): Jalali\Container\ContainerInterface</code></li><li><code>numberLocalizer(): Jalali\Localization\NumberLocalizer</code></li><li><code>wordifier(): Jalali\Wordifier\WordifierInterface</code></li><li><code>converter(): Jalali\Converter\ConverterInterface</code></li><li><code>validator(): Jalali\Validator\DateValidator</code></li><li><code>dispatcher(): Jalali\Event\EventDispatcherInterface</code></li><li><code>queue(): Jalali\Event\AsyncQueueInterface</code></li><li><code>jdateFormatter(): Jalali\Formatter\JalaliFormatter</code></li><li><code>jstrftimeFormatter(): Jalali\Formatter\StrftimeFormatParser</code></li><li><code>formatter(): Jalali\Formatter\FormatterInterface</code></li><li><code>stringView(): Jalali\Views\StringView</code></li><li><code>arrayView(): Jalali\Views\ArrayView</code></li><li><code>dateView(): Jalali\Views\DateView</code></li><li><code>dateController(): Jalali\Controllers\DateController</code></li><li><code>conversionController(): Jalali\Controllers\ConversionController</code></li><li><code>formattingController(): Jalali\Controllers\FormattingController</code></li><li><code>validationController(): Jalali\Controllers\ValidationController</code></li></ul>
+</section><section class="class-card" id="Jalali\Application\ServiceProvider">
+  <header>
+    <h3>ServiceProvider <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Application\ServiceProvider</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>register(Jalali\Container\ContainerInterface $container): void</code></li></ul>
+</section>
+</section><section class="group" id="group-calendar">
+  <h2>Calendar</h2>
+  <section class="class-card" id="Jalali\Calendar\JalaliAnimal">
+  <header>
+    <h3>JalaliAnimal <span class="kind kind-backed-enum">Backed Enum</span></h3>
+    <code class="fqcn">Jalali\Calendar\JalaliAnimal</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>fullName(): string</code></li><li><code>fromYear(int $year): self</code></li><li><code>cases(): array</code></li><li><code>from(string|int $value): static</code></li><li><code>tryFrom(string|int $value): ?static</code></li></ul>
+</section><section class="class-card" id="Jalali\Calendar\JalaliDate">
+  <header>
+    <h3>JalaliDate <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Calendar\JalaliDate</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(int $year, int $month, int $day)</code></li><li><code>fromParts(int $year, int $month, int $day): self</code></li><li><code>monthEnum(): Jalali\Calendar\JalaliMonth</code></li><li><code>season(): Jalali\Calendar\JalaliSeason</code></li><li><code>animal(): Jalali\Calendar\JalaliAnimal</code></li><li><code>isLeap(): bool</code></li><li><code>daysInYear(): int</code></li><li><code>daysRemainingInYear(): int</code></li><li><code>dayOfYear(): int</code></li><li><code>dayOfYearOneBased(): int</code></li><li><code>weekOfYear(): string</code></li><li><code>equals(self $other): bool</code></li><li><code>compare(self $other): int</code></li><li><code>addDays(int $days): self</code></li><li><code>fromDayOfYear(int $year, int $doy): self</code></li><li><code>toIsoLikeString(string $separator = &#039;/&#039;): string</code></li></ul>
+</section><section class="class-card" id="Jalali\Calendar\JalaliMonth">
+  <header>
+    <h3>JalaliMonth <span class="kind kind-backed-enum">Backed Enum</span></h3>
+    <code class="fqcn">Jalali\Calendar\JalaliMonth</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>fullName(): string</code></li><li><code>shortName(): string</code></li><li><code>zodiacName(): string</code></li><li><code>isFirstHalf(): bool</code></li><li><code>daysInMonth(int $year): int</code></li><li><code>season(): Jalali\Calendar\JalaliSeason</code></li><li><code>cases(): array</code></li><li><code>from(string|int $value): static</code></li><li><code>tryFrom(string|int $value): ?static</code></li></ul>
+</section><section class="class-card" id="Jalali\Calendar\JalaliSeason">
+  <header>
+    <h3>JalaliSeason <span class="kind kind-backed-enum">Backed Enum</span></h3>
+    <code class="fqcn">Jalali\Calendar\JalaliSeason</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>fullName(): string</code></li><li><code>fromMonth(int $month): self</code></li><li><code>cases(): array</code></li><li><code>from(string|int $value): static</code></li><li><code>tryFrom(string|int $value): ?static</code></li></ul>
+</section><section class="class-card" id="Jalali\Calendar\JalaliWeekday">
+  <header>
+    <h3>JalaliWeekday <span class="kind kind-backed-enum">Backed Enum</span></h3>
+    <code class="fqcn">Jalali\Calendar\JalaliWeekday</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>fullName(): string</code></li><li><code>shortName(): string</code></li><li><code>fromGregorianWday(int $gregorianWday): self</code></li><li><code>isWeekend(): bool</code></li><li><code>cases(): array</code></li><li><code>from(string|int $value): static</code></li><li><code>tryFrom(string|int $value): ?static</code></li></ul>
+</section><section class="class-card" id="Jalali\Calendar\LeapYearChecker">
+  <header>
+    <h3>LeapYearChecker <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Calendar\LeapYearChecker</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>isLeap(int $year): bool</code></li><li><code>leapCountBeforeInCycle(int $year): int</code></li><li><code>daysInYear(int $year): int</code></li></ul>
+</section>
+</section><section class="group" id="group-container">
+  <h2>Container</h2>
+  <section class="class-card" id="Jalali\Container\ContainerInterface">
+  <header>
+    <h3>ContainerInterface <span class="kind kind-interface">Interface</span></h3>
+    <code class="fqcn">Jalali\Container\ContainerInterface</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>set(string $id, callable $factory): void</code></li><li><code>instance(string $id, mixed $instance): void</code></li><li><code>get(string $id): mixed</code></li><li><code>has(string $id): bool</code></li></ul>
+</section><section class="class-card" id="Jalali\Container\ServiceContainer">
+  <header>
+    <h3>ServiceContainer <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Container\ServiceContainer</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>set(string $id, callable $factory): void</code></li><li><code>instance(string $id, mixed $instance): void</code></li><li><code>get(string $id): mixed</code></li><li><code>has(string $id): bool</code></li><li><code>ids(): array</code></li></ul>
+</section>
+</section><section class="group" id="group-controllers">
+  <h2>Controllers</h2>
+  <section class="class-card" id="Jalali\Controllers\ConversionController">
+  <header>
+    <h3>ConversionController <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Controllers\ConversionController</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(Jalali\Converter\ConverterInterface $converter, Jalali\Event\EventDispatcherInterface $dispatcher)</code></li><li><code>gregorianToJalali(int $gy, int $gm, int $gd): Jalali\Converter\ConversionResult</code></li><li><code>jalaliToGregorian(int $jy, int $jm, int $jd): Jalali\Converter\ConversionResult</code></li></ul>
+</section><section class="class-card" id="Jalali\Controllers\DateController">
+  <header>
+    <h3>DateController <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Controllers\DateController</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(Jalali\Converter\ConverterInterface $converter, Jalali\Event\EventDispatcherInterface $dispatcher)</code></li><li><code>fromTimestamp(int $timestamp, DateTimeZone|string|null $timezone = NULL): Jalali\Models\JalaliDateModel</code></li></ul>
+</section><section class="class-card" id="Jalali\Controllers\FormattingController">
+  <header>
+    <h3>FormattingController <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Controllers\FormattingController</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(Jalali\Formatter\FormatterInterface $formatter, Jalali\Event\EventDispatcherInterface $dispatcher)</code></li><li><code>format(string $format, ?int $timestamp = NULL, DateTimeZone|string|null $timezone = NULL, bool $persianDigits = true): string</code></li></ul>
+</section><section class="class-card" id="Jalali\Controllers\ValidationController">
+  <header>
+    <h3>ValidationController <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Controllers\ValidationController</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(Jalali\Validator\DateValidator $validator, Jalali\Event\EventDispatcherInterface $dispatcher)</code></li><li><code>validate(int $year, int $month, int $day): Jalali\Validator\ValidationResult</code></li></ul>
+</section>
+</section><section class="group" id="group-converter">
+  <h2>Converter</h2>
+  <section class="class-card" id="Jalali\Converter\ConversionResult">
+  <header>
+    <h3>ConversionResult <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Converter\ConversionResult</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(int $sourceYear, int $sourceMonth, int $sourceDay, int $targetYear, int $targetMonth, int $targetDay, string $direction)</code></li><li><code>target(): array</code></li><li><code>source(): array</code></li><li><code>toString(string $separator = &#039;/&#039;): string</code></li></ul>
+</section><section class="class-card" id="Jalali\Converter\ConverterInterface">
+  <header>
+    <h3>ConverterInterface <span class="kind kind-interface">Interface</span></h3>
+    <code class="fqcn">Jalali\Converter\ConverterInterface</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>gregorianToJalali(int $gy, int $gm, int $gd): Jalali\Converter\ConversionResult</code></li><li><code>jalaliToGregorian(int $jy, int $jm, int $jd): Jalali\Converter\ConversionResult</code></li></ul>
+</section><section class="class-card" id="Jalali\Converter\JalaliGregorianConverter">
+  <header>
+    <h3>JalaliGregorianConverter <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Converter\JalaliGregorianConverter</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>gregorianToJalali(int $gy, int $gm, int $gd): Jalali\Converter\ConversionResult</code></li><li><code>jalaliToGregorian(int $jy, int $jm, int $jd): Jalali\Converter\ConversionResult</code></li></ul>
+</section>
+</section><section class="group" id="group-event">
+  <h2>Event</h2>
+  <section class="class-card" id="Jalali\Event\AbstractEvent">
+  <header>
+    <h3>AbstractEvent <span class="kind kind-abstract-class">Abstract Class</span></h3>
+    <code class="fqcn">Jalali\Event\AbstractEvent</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>name(): string</code></li><li><code>isPropagationStopped(): bool</code></li><li><code>stopPropagation(): void</code></li></ul>
+</section><section class="class-card" id="Jalali\Event\AsyncQueueInterface">
+  <header>
+    <h3>AsyncQueueInterface <span class="kind kind-interface">Interface</span></h3>
+    <code class="fqcn">Jalali\Event\AsyncQueueInterface</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>enqueue(Jalali\Event\EventInterface $event): void</code></li><li><code>drain(Jalali\Event\EventDispatcherInterface $dispatcher): int</code></li><li><code>pending(): int</code></li></ul>
+</section><section class="class-card" id="Jalali\Event\DateConvertedEvent">
+  <header>
+    <h3>DateConvertedEvent <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Event\DateConvertedEvent</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(int $sourceYear, int $sourceMonth, int $sourceDay, int $targetYear, int $targetMonth, int $targetDay, string $direction, int $scheduledFor = 0)</code></li><li><code>scheduledFor(): int</code></li><li><code>source(): array</code></li><li><code>target(): array</code></li></ul>
+</section><section class="class-card" id="Jalali\Event\DateFormattedEvent">
+  <header>
+    <h3>DateFormattedEvent <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Event\DateFormattedEvent</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(string $format, int $timestamp, string $timezoneName, bool $persianDigits, string $output)</code></li></ul>
+</section><section class="class-card" id="Jalali\Event\DateValidatedEvent">
+  <header>
+    <h3>DateValidatedEvent <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Event\DateValidatedEvent</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(int $year, int $month, int $day, bool $valid, ?Jalali\Validator\InvalidReason $reason = NULL, ?int $maxDay = NULL)</code></li></ul>
+</section><section class="class-card" id="Jalali\Event\EventDispatcher">
+  <header>
+    <h3>EventDispatcher <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Event\EventDispatcher</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(?Jalali\Event\AsyncQueueInterface $queue = NULL)</code></li><li><code>subscribe(string $eventClass, callable $listener, Jalali\Event\ListenerPriority|int $priority = \Jalali\Event\ListenerPriority::Normal): void</code></li><li><code>subscribeSubscriber(Jalali\Event\SubscriberInterface $subscriber): void</code></li><li><code>dispatch(Jalali\Event\EventInterface $event): Jalali\Event\EventInterface</code></li><li><code>dispatchNow(Jalali\Event\EventInterface $event): Jalali\Event\EventInterface</code></li><li><code>listenerCount(string $eventClass): int</code></li></ul>
+</section><section class="class-card" id="Jalali\Event\EventDispatcherInterface">
+  <header>
+    <h3>EventDispatcherInterface <span class="kind kind-interface">Interface</span></h3>
+    <code class="fqcn">Jalali\Event\EventDispatcherInterface</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>subscribe(string $eventClass, callable $listener, Jalali\Event\ListenerPriority|int $priority = \Jalali\Event\ListenerPriority::Normal): void</code></li><li><code>subscribeSubscriber(Jalali\Event\SubscriberInterface $subscriber): void</code></li><li><code>dispatch(Jalali\Event\EventInterface $event): Jalali\Event\EventInterface</code></li><li><code>dispatchNow(Jalali\Event\EventInterface $event): Jalali\Event\EventInterface</code></li></ul>
+</section><section class="class-card" id="Jalali\Event\EventInterface">
+  <header>
+    <h3>EventInterface <span class="kind kind-interface">Interface</span></h3>
+    <code class="fqcn">Jalali\Event\EventInterface</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>name(): string</code></li><li><code>isPropagationStopped(): bool</code></li><li><code>stopPropagation(): void</code></li></ul>
+</section><section class="class-card" id="Jalali\Event\InMemoryAsyncQueue">
+  <header>
+    <h3>InMemoryAsyncQueue <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Event\InMemoryAsyncQueue</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>enqueue(Jalali\Event\EventInterface $event): void</code></li><li><code>drain(Jalali\Event\EventDispatcherInterface $dispatcher): int</code></li><li><code>pending(): int</code></li></ul>
+</section><section class="class-card" id="Jalali\Event\ListenerInterface">
+  <header>
+    <h3>ListenerInterface <span class="kind kind-interface">Interface</span></h3>
+    <code class="fqcn">Jalali\Event\ListenerInterface</code>
+  </header>
+  <p class="summary"></p>
+  
+  
+</section><section class="class-card" id="Jalali\Event\ListenerPriority">
+  <header>
+    <h3>ListenerPriority <span class="kind kind-backed-enum">Backed Enum</span></h3>
+    <code class="fqcn">Jalali\Event\ListenerPriority</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>resolve(int $value): self</code></li><li><code>cases(): array</code></li><li><code>from(string|int $value): static</code></li><li><code>tryFrom(string|int $value): ?static</code></li></ul>
+</section><section class="class-card" id="Jalali\Event\NumberTranslatedEvent">
+  <header>
+    <h3>NumberTranslatedEvent <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Event\NumberTranslatedEvent</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(string $input, string $output, string $direction, Jalali\Localization\PersianSeparator|string $separator)</code></li></ul>
+</section><section class="class-card" id="Jalali\Event\QueueableEventInterface">
+  <header>
+    <h3>QueueableEventInterface <span class="kind kind-interface">Interface</span></h3>
+    <code class="fqcn">Jalali\Event\QueueableEventInterface</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>scheduledFor(): int</code></li></ul>
+</section><section class="class-card" id="Jalali\Event\SubscriberInterface">
+  <header>
+    <h3>SubscriberInterface <span class="kind kind-interface">Interface</span></h3>
+    <code class="fqcn">Jalali\Event\SubscriberInterface</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>subscriptions(): array</code></li></ul>
+</section><section class="class-card" id="Jalali\Event\TimestampCreatedEvent">
+  <header>
+    <h3>TimestampCreatedEvent <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Event\TimestampCreatedEvent</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(int $hour, int $minute, int $second, int $month, int $day, int $year, int $timestamp, int $scheduledFor = 0)</code></li><li><code>scheduledFor(): int</code></li></ul>
+</section>
+</section><section class="group" id="group-exception">
+  <h2>Exception</h2>
+  <section class="class-card" id="Jalali\Exception\ConversionException">
+  <header>
+    <h3>ConversionException <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Exception\ConversionException</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>for(string $direction, string $detail, array $input): self</code></li></ul>
+</section><section class="class-card" id="Jalali\Exception\InvalidDateException">
+  <header>
+    <h3>InvalidDateException <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Exception\InvalidDateException</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(int $year, int $month, int $day, string $reason = &#039;invalid Jalali date&#039;)</code></li><li><code>year(): int</code></li><li><code>month(): int</code></li><li><code>day(): int</code></li><li><code>dayOverflow(int $year, int $month, int $day, int $maxDay): self</code></li><li><code>monthOutOfRange(int $month): self</code></li><li><code>yearNotPositive(int $year): self</code></li></ul>
+</section><section class="class-card" id="Jalali\Exception\JalaliException">
+  <header>
+    <h3>JalaliException <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Exception\JalaliException</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(string $message = &#039;&#039;, int $code = 0, ?Throwable $previous = NULL)</code></li><li><code>format(string $template, mixed $args): static</code></li></ul>
+</section><section class="class-card" id="Jalali\Exception\UnknownFormatException">
+  <header>
+    <h3>UnknownFormatException <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Exception\UnknownFormatException</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(string $token, int $position)</code></li><li><code>token(): string</code></li><li><code>position(): int</code></li></ul>
+</section>
+</section><section class="group" id="group-facade">
+  <h2>Facade</h2>
+  <section class="class-card" id="Jalali\Facade\Jalali">
+  <header>
+    <h3>Jalali <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Facade\Jalali</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>app(): Jalali\Application\Application</code></li><li><code>setApplication(?Jalali\Application\Application $app): void</code></li><li><code>format(string $format, ?int $timestamp = NULL, DateTimeZone|string|null $timezone = NULL, bool $persianDigits = true): string</code></li><li><code>strftime(string $format, ?int $timestamp = NULL, DateTimeZone|string|null $timezone = NULL, bool $persianDigits = true): string</code></li><li><code>toJalali(int $gy, int $gm, int $gd): Jalali\Converter\ConversionResult</code></li><li><code>toGregorian(int $jy, int $jm, int $jd): Jalali\Converter\ConversionResult</code></li><li><code>validate(int $year, int $month, int $day): Jalali\Validator\ValidationResult</code></li><li><code>dateModel(int $timestamp, DateTimeZone|string|null $timezone = NULL): Jalali\Models\JalaliDateModel</code></li><li><code>toPersianDigits(string $input): string</code></li><li><code>toAsciiDigits(string $input): string</code></li><li><code>mktime(int $hour = 0, int $minute = 0, int $second = 0, int $month = 1, int $day = 1, int $year = 1300, DateTimeZone|string|null $timezone = NULL): int</code></li><li><code>getDate(?int $timestamp = NULL, DateTimeZone|string|null $timezone = NULL, bool $persian = false): array</code></li></ul>
+</section>
+</section><section class="group" id="group-formatter">
+  <h2>Formatter</h2>
+  <section class="class-card" id="Jalali\Formatter\FormatToken">
+  <header>
+    <h3>FormatToken <span class="kind kind-backed-enum">Backed Enum</span></h3>
+    <code class="fqcn">Jalali\Formatter\FormatToken</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>symbol(): string</code></li><li><code>fromChar(string $char): ?self</code></li><li><code>cases(): array</code></li><li><code>from(string|int $value): static</code></li><li><code>tryFrom(string|int $value): ?static</code></li></ul>
+</section><section class="class-card" id="Jalali\Formatter\FormatterInterface">
+  <header>
+    <h3>FormatterInterface <span class="kind kind-interface">Interface</span></h3>
+    <code class="fqcn">Jalali\Formatter\FormatterInterface</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>format(string $format, ?int $timestamp = NULL, DateTimeZone|string|null $timezone = NULL, bool $persianDigits = true): string</code></li></ul>
+</section><section class="class-card" id="Jalali\Formatter\JalaliFormatter">
+  <header>
+    <h3>JalaliFormatter <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Formatter\JalaliFormatter</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(Jalali\Converter\ConverterInterface $converter, Jalali\Wordifier\WordifierInterface $wordifier, Jalali\Localization\NumberLocalizer $numberLocalizer)</code></li><li><code>format(string $format, ?int $timestamp = NULL, DateTimeZone|string|null $timezone = NULL, bool $persianDigits = true): string</code></li></ul>
+</section><section class="class-card" id="Jalali\Formatter\StrftimeFormatParser">
+  <header>
+    <h3>StrftimeFormatParser <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Formatter\StrftimeFormatParser</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(Jalali\Converter\ConverterInterface $converter, Jalali\Wordifier\WordifierInterface $wordifier, Jalali\Localization\NumberLocalizer $numberLocalizer)</code></li><li><code>format(string $format, ?int $timestamp = NULL, DateTimeZone|string|null $timezone = NULL, bool $persianDigits = true): string</code></li></ul>
+</section><section class="class-card" id="Jalali\Formatter\StrftimeToken">
+  <header>
+    <h3>StrftimeToken <span class="kind kind-backed-enum">Backed Enum</span></h3>
+    <code class="fqcn">Jalali\Formatter\StrftimeToken</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>symbol(): string</code></li><li><code>fromChar(string $char): ?self</code></li><li><code>cases(): array</code></li><li><code>from(string|int $value): static</code></li><li><code>tryFrom(string|int $value): ?static</code></li></ul>
+</section>
+</section><section class="group" id="group-localization">
+  <h2>Localization</h2>
+  <section class="class-card" id="Jalali\Localization\Digit">
+  <header>
+    <h3>Digit <span class="kind kind-backed-enum">Backed Enum</span></h3>
+    <code class="fqcn">Jalali\Localization\Digit</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>value(): int</code></li><li><code>toPersian(): self</code></li><li><code>toAscii(): self</code></li><li><code>fromValue(int $value, bool $persian): self</code></li><li><code>cases(): array</code></li><li><code>from(string|int $value): static</code></li><li><code>tryFrom(string|int $value): ?static</code></li></ul>
+</section><section class="class-card" id="Jalali\Localization\NumberLocalizer">
+  <header>
+    <h3>NumberLocalizer <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Localization\NumberLocalizer</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>toPersian(string $input, Jalali\Localization\PersianSeparator|string $decimalSep = \Jalali\Localization\PersianSeparator::DecimalPersian): string</code></li><li><code>toAscii(string $input): string</code></li><li><code>translate(string $input, string $direction = &#039;fa&#039;, Jalali\Localization\PersianSeparator|string $decimalSep = \Jalali\Localization\PersianSeparator::DecimalPersian): string</code></li><li><code>formatInt(int $value): string</code></li></ul>
+</section><section class="class-card" id="Jalali\Localization\PersianSeparator">
+  <header>
+    <h3>PersianSeparator <span class="kind kind-backed-enum">Backed Enum</span></h3>
+    <code class="fqcn">Jalali\Localization\PersianSeparator</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>cases(): array</code></li><li><code>from(string|int $value): static</code></li><li><code>tryFrom(string|int $value): ?static</code></li></ul>
+</section>
+</section><section class="group" id="group-models">
+  <h2>Models</h2>
+  <section class="class-card" id="Jalali\Models\GregorianDateModel">
+  <header>
+    <h3>GregorianDateModel <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Models\GregorianDateModel</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(int $timestamp, int $year, int $month, int $day, int $hour = 0, int $minute = 0, int $second = 0)</code></li><li><code>triple(): array</code></li></ul>
+</section><section class="class-card" id="Jalali\Models\JalaliDateModel">
+  <header>
+    <h3>JalaliDateModel <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Models\JalaliDateModel</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(int $timestamp, int $year, int $month, int $day, int $hour, int $minute, int $second, int $dayOfYear, int $weekday, bool $isLeap, string $timezoneName, string $offset, string $tzAbbr)</code></li><li><code>toDate(): Jalali\Calendar\JalaliDate</code></li><li><code>weekdayEnum(): Jalali\Calendar\JalaliWeekday</code></li><li><code>season(): Jalali\Calendar\JalaliSeason</code></li><li><code>animal(): Jalali\Calendar\JalaliAnimal</code></li><li><code>daysInYear(): int</code></li><li><code>daysRemainingInYear(): int</code></li></ul>
+</section>
+</section><section class="group" id="group-traits">
+  <h2>Traits</h2>
+  <section class="class-card" id="Jalali\Traits\NumberAwareTrait">
+  <header>
+    <h3>NumberAwareTrait <span class="kind kind-trait">Trait</span></h3>
+    <code class="fqcn">Jalali\Traits\NumberAwareTrait</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>persianDigits(): bool</code></li><li><code>withPersianDigits(bool $enabled): static</code></li></ul>
+</section><section class="class-card" id="Jalali\Traits\SingletonTrait">
+  <header>
+    <h3>SingletonTrait <span class="kind kind-trait">Trait</span></h3>
+    <code class="fqcn">Jalali\Traits\SingletonTrait</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>instance(): static</code></li><li><code>setInstance(?self $instance): void</code></li></ul>
+</section><section class="class-card" id="Jalali\Traits\TimeZoneAwareTrait">
+  <header>
+    <h3>TimeZoneAwareTrait <span class="kind kind-trait">Trait</span></h3>
+    <code class="fqcn">Jalali\Traits\TimeZoneAwareTrait</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>timezone(): ?DateTimeZone</code></li><li><code>applyTimezone(): string</code></li><li><code>withTimezone(DateTimeZone|string|null $timezone): static</code></li></ul>
+</section>
+</section><section class="group" id="group-validator">
+  <h2>Validator</h2>
+  <section class="class-card" id="Jalali\Validator\DateValidator">
+  <header>
+    <h3>DateValidator <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Validator\DateValidator</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>validate(int $year, int $month, int $day): Jalali\Validator\ValidationResult</code></li><li><code>isValid(int $year, int $month, int $day): bool</code></li><li><code>ensureValid(int $year, int $month, int $day): void</code></li><li><code>maxDay(int $year, int $month): ?int</code></li></ul>
+</section><section class="class-card" id="Jalali\Validator\InvalidReason">
+  <header>
+    <h3>InvalidReason <span class="kind kind-backed-enum">Backed Enum</span></h3>
+    <code class="fqcn">Jalali\Validator\InvalidReason</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>description(): string</code></li><li><code>cases(): array</code></li><li><code>from(string|int $value): static</code></li><li><code>tryFrom(string|int $value): ?static</code></li></ul>
+</section><section class="class-card" id="Jalali\Validator\ValidationResult">
+  <header>
+    <h3>ValidationResult <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Validator\ValidationResult</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>valid(int $year, int $month, int $day): self</code></li><li><code>invalid(int $year, int $month, int $day, Jalali\Validator\InvalidReason $reason, ?int $maxDay = NULL): self</code></li><li><code>toString(): string</code></li></ul>
+</section>
+</section><section class="group" id="group-views">
+  <h2>Views</h2>
+  <section class="class-card" id="Jalali\Views\ArrayView">
+  <header>
+    <h3>ArrayView <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Views\ArrayView</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(Jalali\Wordifier\WordifierInterface $wordifier, Jalali\Localization\NumberLocalizer $numberLocalizer)</code></li><li><code>render(Jalali\Models\JalaliDateModel $model, bool $persian = false): array</code></li></ul>
+</section><section class="class-card" id="Jalali\Views\DateView">
+  <header>
+    <h3>DateView <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Views\DateView</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(Jalali\Views\StringView $stringView, Jalali\Views\ArrayView $arrayView)</code></li><li><code>render(Jalali\Models\JalaliDateModel $model, string $format, bool $persianArray = false): array</code></li></ul>
+</section><section class="class-card" id="Jalali\Views\StringView">
+  <header>
+    <h3>StringView <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Views\StringView</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>__construct(Jalali\Formatter\FormatterInterface $formatter)</code></li><li><code>render(Jalali\Models\JalaliDateModel $model, string $format): string</code></li></ul>
+</section>
+</section><section class="group" id="group-wordifier">
+  <h2>Wordifier</h2>
+  <section class="class-card" id="Jalali\Wordifier\JalaliWordifier">
+  <header>
+    <h3>JalaliWordifier <span class="kind kind-class">Class</span></h3>
+    <code class="fqcn">Jalali\Wordifier\JalaliWordifier</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>word(Jalali\Wordifier\WordType $type, int $value): string</code></li><li><code>batch(array $pairs): array</code></li></ul>
+</section><section class="class-card" id="Jalali\Wordifier\WordType">
+  <header>
+    <h3>WordType <span class="kind kind-backed-enum">Backed Enum</span></h3>
+    <code class="fqcn">Jalali\Wordifier\WordType</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>cases(): array</code></li><li><code>from(string|int $value): static</code></li><li><code>tryFrom(string|int $value): ?static</code></li></ul>
+</section><section class="class-card" id="Jalali\Wordifier\WordifierInterface">
+  <header>
+    <h3>WordifierInterface <span class="kind kind-interface">Interface</span></h3>
+    <code class="fqcn">Jalali\Wordifier\WordifierInterface</code>
+  </header>
+  <p class="summary"></p>
+  
+  <h4>Methods</h4><ul class="methods"><li><code>word(Jalali\Wordifier\WordType $type, int $value): string</code></li><li><code>batch(array $pairs): array</code></li></ul>
+</section>
+</section>
+  </main>
+</div>
+<footer class="bottom">
+  Generated from source · MIT License
+</footer>
+</body>
+</html>
