@@ -1,0 +1,214 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Jalali CLI tool.
+ *
+ * Usage:
+ *   bin/jalali now [format] [--persian|--ascii]
+ *       Print current time formatted. Default format: "Y/m/d H:i:s"
+ *
+ *   bin/jalali format <ts> [format] [--persian|--ascii]
+ *       Print the given Unix timestamp formatted.
+ *
+ *   bin/jalali to-jalali <gY> <gM> <gD>
+ *       Convert a Gregorian date to its Jalali equivalent.
+ *
+ *   bin/jalali to-gregorian <jY> <jM> <jD>
+ *       Convert a Jalali date to its Gregorian equivalent.
+ *
+ *   bin/jalali validate <jY> <jM> <jD>
+ *       Validate a Jalali date and print the outcome.
+ *
+ *   bin/jalali digits <fa|en> <string>
+ *       Translate every digit of <string> between Persian and ASCII.
+ *
+ *   bin/jalali help
+ *       Show the help text.
+ */
+
+(static function (): void {
+    $autoload = __DIR__ . '/../vendor/autoload.php';
+    if (is_file($autoload)) {
+        require $autoload;
+    } else {
+        require __DIR__ . '/../src/autoload.php';
+    }
+
+    $argv = $_SERVER['argv'] ?? [];
+    \array_shift($argv); // script name
+
+    $command = \array_shift($argv) ?? 'now';
+
+    $persian = false;
+    $filtered = [];
+    foreach ($argv as $arg) {
+        if ($arg === '--persian' || $arg === '-p') {
+            $persian = true;
+            continue;
+        }
+        if ($arg === '--ascii' || $arg === '-a') {
+            $persian = false;
+            continue;
+        }
+        if ($arg === '--help' || $arg === '-h') {
+            echo JalaliCli::help();
+            exit(0);
+        }
+        $filtered[] = $arg;
+    }
+    $argv = $filtered;
+
+    try {
+        $output = match ($command) {
+            'now'          => JalaliCli::now($argv, $persian),
+            'format'       => JalaliCli::format($argv, $persian),
+            'to-jalali'    => JalaliCli::toJalali($argv),
+            'to-gregorian' => JalaliCli::toGregorian($argv),
+            'validate'     => JalaliCli::validate($argv),
+            'digits'       => JalaliCli::digits($argv),
+            'help'         => JalaliCli::help(),
+            default        => throw new \InvalidArgumentException("Unknown command: $command"),
+        };
+        echo $output . \PHP_EOL;
+    } catch (\Throwable $e) {
+        \fwrite(\STDERR, 'Error: ' . $e->getMessage() . \PHP_EOL);
+        \fwrite(\STDERR, JalaliCli::help() . \PHP_EOL);
+        exit(1);
+    }
+})();
+
+/**
+ * Internal CLI helper exposing one static method per sub-command.
+ *
+ * The class is intentionally final and purely static: it groups the
+ * command implementations together without requiring callers to
+ * instantiate it.
+ */
+final class JalaliCli
+{
+    /**
+     * @param list<string> $args
+     * @param bool $persian
+     *
+     * @return string
+     */
+    public static function now(array $args, bool $persian): string
+    {
+        $format = $args[0] ?? 'Y/m/d H:i:s';
+        return \Jalali\Facade\Jalali::format($format, null, null, $persian);
+    }
+
+    /**
+     * @param list<string> $args
+     * @param bool $persian
+     *
+     * @return string
+     */
+    public static function format(array $args, bool $persian): string
+    {
+        if (empty($args)) {
+            throw new \InvalidArgumentException('format requires a timestamp');
+        }
+        $ts = (int) $args[0];
+        $format = $args[1] ?? 'Y/m/d H:i:s';
+        return \Jalali\Facade\Jalali::format($format, $ts, null, $persian);
+    }
+
+    /**
+     * @param list<string> $args
+     *
+     * @return string
+     */
+    public static function toJalali(array $args): string
+    {
+        if (\count($args) < 3) {
+            throw new \InvalidArgumentException('to-jalali requires <year> <month> <day>');
+        }
+        [$gy, $gm, $gd] = \array_map('intval', $args);
+        return \Jalali\Facade\Jalali::toJalali($gy, $gm, $gd)->toString('/');
+    }
+
+    /**
+     * @param list<string> $args
+     *
+     * @return string
+     */
+    public static function toGregorian(array $args): string
+    {
+        if (\count($args) < 3) {
+            throw new \InvalidArgumentException('to-gregorian requires <year> <month> <day>');
+        }
+        [$jy, $jm, $jd] = \array_map('intval', $args);
+        return \Jalali\Facade\Jalali::toGregorian($jy, $jm, $jd)->toString('/');
+    }
+
+    /**
+     * @param list<string> $args
+     *
+     * @return string
+     */
+    public static function validate(array $args): string
+    {
+        if (\count($args) < 3) {
+            throw new \InvalidArgumentException('validate requires <year> <month> <day>');
+        }
+        [$y, $m, $d] = \array_map('intval', $args);
+        $result = \Jalali\Facade\Jalali::validate($y, $m, $d);
+        return $result->toString();
+    }
+
+    /**
+     * @param list<string> $args
+     *
+     * @return string
+     */
+    public static function digits(array $args): string
+    {
+        if (\count($args) < 2) {
+            throw new \InvalidArgumentException('digits requires <fa|en> <string>');
+        }
+        $direction = $args[0];
+        $input = $args[1];
+        return $direction === 'fa'
+            ? \Jalali\Facade\Jalali::toPersianDigits($input)
+            : \Jalali\Facade\Jalali::toAsciiDigits($input);
+    }
+
+    /**
+     * @return string
+     */
+    public static function help(): string
+    {
+        return <<<TXT
+Jalali CLI — Solar Hijri date and time utilities.
+
+Usage:
+  jalali now [format] [--persian|--ascii]
+      Print the current time formatted with the given template.
+      Default format: "Y/m/d H:i:s"
+
+  jalali format <timestamp> [format] [--persian|--ascii]
+      Format the given Unix timestamp.
+
+  jalali to-jalali <gYear> <gMonth> <gDay>
+      Convert a Gregorian date to its Jalali equivalent.
+
+  jalali to-gregorian <jYear> <jMonth> <jDay>
+      Convert a Jalali date to its Gregorian equivalent.
+
+  jalali validate <jYear> <jMonth> <jDay>
+      Validate a Jalali date and print the outcome.
+
+  jalali digits <fa|en> <string>
+      Translate every digit of <string> between Persian and ASCII.
+
+Flags:
+  --persian, -p   Render numeric output using Persian digits (۰-۹).
+  --ascii,   -a   Render numeric output using ASCII digits (default).
+  --help,    -h   Show this help.
+TXT;
+    }
+}
