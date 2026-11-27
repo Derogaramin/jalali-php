@@ -87,7 +87,12 @@ final class EventDispatcher implements EventDispatcherInterface
             $this->queue->enqueue($event);
             return $event;
         }
+        return $this->dispatchNow($event);
+    }
 
+    /** {@inheritdoc} */
+    public function dispatchNow(EventInterface $event): EventInterface
+    {
         $class = $event::class;
         $listeners = $this->listeners[$class] ?? [];
         if (empty($listeners)) {

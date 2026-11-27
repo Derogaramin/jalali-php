@@ -39,6 +39,10 @@ interface EventDispatcherInterface
     /**
      * Dispatch an event to all registered listeners.
      *
+     * When the dispatcher is configured with an async queue and the
+     * event is queueable, the event is pushed onto the queue instead
+     * of being processed synchronously.
+     *
      * @template T of EventInterface
      *
      * @param T $event Event to dispatch.
@@ -47,4 +51,18 @@ interface EventDispatcherInterface
      *           modify or stop it.
      */
     public function dispatch(EventInterface $event): EventInterface;
+
+    /**
+     * Dispatch an event synchronously, bypassing any async queue.
+     *
+     * Used internally by {@see AsyncQueueInterface::drain()} to ensure
+     * queued events are actually processed instead of being re-enqueued.
+     *
+     * @template T of EventInterface
+     *
+     * @param T $event Event to dispatch.
+     *
+     * @return T
+     */
+    public function dispatchNow(EventInterface $event): EventInterface;
 }

@@ -53,11 +53,13 @@ final class ServiceProvider
         $container->set(ConverterInterface::class, static fn() => new JalaliGregorianConverter());
         $container->set(DateValidator::class, static fn() => new DateValidator());
 
-        // Event dispatcher + async queue
+        // Event dispatcher + async queue. The queue is registered as a
+        // standalone service but is NOT attached to the dispatcher by
+        // default: events dispatch synchronously unless the caller
+        // explicitly opts into deferred processing by constructing
+        // `new EventDispatcher($c->get(AsyncQueueInterface::class))`.
         $container->set(AsyncQueueInterface::class, static fn() => new InMemoryAsyncQueue());
-        $container->set(EventDispatcherInterface::class, static fn(ContainerInterface $c) => new EventDispatcher(
-            $c->get(AsyncQueueInterface::class),
-        ));
+        $container->set(EventDispatcherInterface::class, static fn() => new EventDispatcher());
 
         // Formatters
         $container->set(JalaliFormatter::class, static fn(ContainerInterface $c) => new JalaliFormatter(

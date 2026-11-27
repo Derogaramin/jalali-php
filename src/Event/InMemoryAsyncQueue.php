@@ -31,7 +31,7 @@ final class InMemoryAsyncQueue implements AsyncQueueInterface
     {
         $count = \count($this->events);
         foreach ($this->events as $event) {
-            $dispatcher->dispatch($event);
+            $dispatcher->dispatchNow($event);
         }
         $this->events = [];
         return $count;
