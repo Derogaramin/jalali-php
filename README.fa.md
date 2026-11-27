@@ -5,7 +5,7 @@
 کاملاً شیءگرا، طراحی‌شده برای استفاده به‌عنوان پکیج مکمل درون
 پروژه‌های بزرگ‌تر.
 
-[![CI](https://github.com/jalali/jalali/actions/workflows/ci.yml/badge.svg)](./.github/workflows/ci.yml)
+[![CI](https://github.com/Derogaramin/jalali-php/actions/workflows/ci.yml/badge.svg)](./.github/workflows/ci.yml)
 [![PHP](https://img.shields.io/badge/PHP-%3E%3D%208.4-777BB4.svg)](https://www.php.net/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
@@ -34,7 +34,7 @@
 ## نصب
 
 ```bash
-composer require jalali/jalali
+composer require derogaramin/jalali-php
 ```
 
 برای استفاده بدون composer، فایل `src/autoload.php` یک لودر PSR-4
@@ -224,3 +224,5 @@ php tests/run.php
 ## لایسنس
 
 MIT — به [LICENSE](./LICENSE) مراجعه کنید.
+
+کپی‌رایت © ۲۰۲۶ [Amin Derogar](https://github.com/Derogaramin).

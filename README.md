@@ -5,7 +5,7 @@ MVC separation and Event-Driven Architecture. Zero external
 dependencies, fully object-oriented, designed as a complementary
 package inside larger applications.
 
-[![CI](https://github.com/jalali/jalali/actions/workflows/ci.yml/badge.svg)](./.github/workflows/ci.yml)
+[![CI](https://github.com/Derogaramin/jalali-php/actions/workflows/ci.yml/badge.svg)](./.github/workflows/ci.yml)
 [![PHP](https://img.shields.io/badge/PHP-%3E%3D%208.4-777BB4.svg)](https://www.php.net/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
@@ -36,7 +36,7 @@ package inside larger applications.
 ## Installation
 
 ```bash
-composer require jalali/jalali
+composer require derogaramin/jalali-php
 ```
 
 For source-checkout usage without composer, the bundled
@@ -226,3 +226,5 @@ is `0` on success and `1` on failure.
 ## License
 
 MIT — see [LICENSE](./LICENSE).
+
+Copyright © 2026 [Amin Derogar](https://github.com/Derogaramin).

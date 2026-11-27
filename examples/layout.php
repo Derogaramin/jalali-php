@@ -57,7 +57,7 @@ function layout_end(): void
     echo <<<HTML
 </main>
 <footer class="site-footer">
-  <p>Jalali library examples · <a href="https://github.com/jalali/jalali">source</a></p>
+  <p>Jalali library examples · <a href="https://github.com/Derogaramin/jalali-php">source</a></p>
 </footer>
 </body>
 </html>

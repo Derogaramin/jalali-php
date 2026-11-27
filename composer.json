@@ -1,5 +1,5 @@
 {
-    "name": "jalali/jalali",
+    "name": "derogaramin/jalali-php",
     "type": "library",
     "description": "Pure PHP 8.4 Jalali (Solar Hijri) date and time library built with MVC and Event-Driven Architecture. Zero external dependencies.",
     "keywords": [
@@ -12,13 +12,21 @@
         "hijri",
         "farsi"
     ],
-    "homepage": "https://github.com/jalali/jalali",
+    "homepage": "https://github.com/Derogaramin/jalali-php",
     "license": "MIT",
     "authors": [
         {
-            "name": "Jalali Library Contributors"
+            "name": "Amin Derogar",
+            "email": "derogaramin@gmail.com",
+            "homepage": "https://github.com/Derogaramin",
+            "role": "Developer"
         }
     ],
+    "support": {
+        "issues": "https://github.com/Derogaramin/jalali-php/issues",
+        "source": "https://github.com/Derogaramin/jalali-php",
+        "docs": "https://github.com/Derogaramin/jalali-php#readme"
+    },
     "require": {
         "php": ">=8.4"
     },
