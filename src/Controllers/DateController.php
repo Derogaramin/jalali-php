@@ -39,12 +39,14 @@ final readonly class DateController
     public function fromTimestamp(int $timestamp, \DateTimeZone|string|null $timezone = null): JalaliDateModel
     {
         $previousTz = \date_default_timezone_get();
-        if ($timezone !== null) {
-            if ($timezone instanceof \DateTimeZone) {
-                \date_default_timezone_set($timezone->getName());
-            } elseif ($timezone !== 'local') {
-                \date_default_timezone_set($timezone === '' ? 'Asia/Tehran' : $timezone);
-            }
+        // When $timezone is null, default to Asia/Tehran (matching the
+        // original jdf library). 'local' keeps PHP's current default.
+        if ($timezone === null) {
+            \date_default_timezone_set('Asia/Tehran');
+        } elseif ($timezone instanceof \DateTimeZone) {
+            \date_default_timezone_set($timezone->getName());
+        } elseif ($timezone !== 'local') {
+            \date_default_timezone_set($timezone === '' ? 'Asia/Tehran' : $timezone);
         }
         try {
             $parts = \explode('_', \date('H_i_j_n_O_P_s_w_Y', $timestamp));

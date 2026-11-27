@@ -40,33 +40,42 @@ final class StrftimeFormatParser implements FormatterInterface
         bool $persianDigits = true,
     ): string {
         $ts = $timestamp ?? \time();
-        $this->applyTimezone($timezone);
 
-        $parts = \explode('_', \date('h_H_i_j_n_s_w_Y', $ts));
-        [$hour12, $hour24, $minute, $gDay, $gMonth, $second, $wday, $gYear] = $parts;
+        // Save / restore the default timezone so the formatter does not
+        // pollute global state while still defaulting to Asia/Tehran
+        // when no timezone is explicitly supplied.
+        $previousTz = \date_default_timezone_get();
+        try {
+            $this->applyTimezone($timezone);
 
-        $conversion = $this->converter->gregorianToJalali((int) $gYear, (int) $gMonth, (int) $gDay);
-        $jYear = $conversion->targetYear;
-        $jMonth = $conversion->targetMonth;
-        $jDay = $conversion->targetDay;
+            $parts = \explode('_', \date('h_H_i_j_n_s_w_Y', $ts));
+            [$hour12, $hour24, $minute, $gDay, $gMonth, $second, $wday, $gYear] = $parts;
 
-        $date = JalaliDate::fromParts($jYear, $jMonth, $jDay);
-        $doy = $date->dayOfYear();
-        $kab = LeapYearChecker::isLeap($jYear) ? 1 : 0;
-        $jalaliWday = ((int) $wday === 6) ? 0 : (int) $wday + 1;
+            $conversion = $this->converter->gregorianToJalali((int) $gYear, (int) $gMonth, (int) $gDay);
+            $jYear = $conversion->targetYear;
+            $jMonth = $conversion->targetMonth;
+            $jDay = $conversion->targetDay;
 
-        $output = $this->renderFormat(
-            $format,
-            (int) $hour12,
-            (int) $hour24,
-            (int) $minute,
-            (int) $second,
-            $date,
-            $doy,
-            $kab,
-            $jalaliWday,
-            $ts,
-        );
+            $date = JalaliDate::fromParts($jYear, $jMonth, $jDay);
+            $doy = $date->dayOfYear();
+            $kab = LeapYearChecker::isLeap($jYear) ? 1 : 0;
+            $jalaliWday = ((int) $wday === 6) ? 0 : (int) $wday + 1;
+
+            $output = $this->renderFormat(
+                $format,
+                (int) $hour12,
+                (int) $hour24,
+                (int) $minute,
+                (int) $second,
+                $date,
+                $doy,
+                $kab,
+                $jalaliWday,
+                $ts,
+            );
+        } finally {
+            \date_default_timezone_set($previousTz);
+        }
 
         return $persianDigits
             ? $this->numberLocalizer->toPersian($output, PersianSeparator::DecimalPersian)
@@ -297,11 +306,16 @@ final class StrftimeFormatParser implements FormatterInterface
     /**
      * Apply the supplied timezone, mirroring the JalaliFormatter.
      *
+     * When $timezone is null the parser defaults to Asia/Tehran
+     * (UTC+03:30), matching the behaviour of the original jdf library.
+     * The special string 'local' keeps PHP's current default.
+     *
      * @return void
      */
     private function applyTimezone(\DateTimeZone|string|null $timezone): void
     {
         if ($timezone === null) {
+            \date_default_timezone_set('Asia/Tehran');
             return;
         }
         if (is_string($timezone) && $timezone === 'local') {

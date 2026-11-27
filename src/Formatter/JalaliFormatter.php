@@ -61,37 +61,47 @@ final class JalaliFormatter implements FormatterInterface
         bool $persianDigits = true,
     ): string {
         $ts = $timestamp ?? \time();
-        $this->applyTimezone($timezone);
 
-        // Decompose the timestamp with PHP's native date() so we get
-        // both the Gregorian calendar parts and the time / timezone
-        // parts in a single call. The order of the placeholders is the
-        // same as the original library so the indices stay stable.
-        $parts = \explode('_', \date('H_i_j_n_O_P_s_w_Y', $ts));
-        [$hourStr, $minuteStr, $gDay, $gMonth, $offset, $tzAbbr, $secondStr, $wday, $gYear] = $parts;
+        // Save the current default timezone so we can restore it after
+        // formatting. This keeps the formatter from polluting global
+        // state while still defaulting to Asia/Tehran when the caller
+        // does not specify one (matching the original jdf library).
+        $previousTz = \date_default_timezone_get();
+        try {
+            $this->applyTimezone($timezone);
 
-        $conversion = $this->converter->gregorianToJalali((int) $gYear, (int) $gMonth, (int) $gDay);
-        $jYear = $conversion->targetYear;
-        $jMonth = $conversion->targetMonth;
-        $jDay = $conversion->targetDay;
+            // Decompose the timestamp with PHP's native date() so we get
+            // both the Gregorian calendar parts and the time / timezone
+            // parts in a single call. The order of the placeholders is the
+            // same as the original library so the indices stay stable.
+            $parts = \explode('_', \date('H_i_j_n_O_P_s_w_Y', $ts));
+            [$hourStr, $minuteStr, $gDay, $gMonth, $offset, $tzAbbr, $secondStr, $wday, $gYear] = $parts;
 
-        $jalaliDate = JalaliDate::fromParts($jYear, $jMonth, $jDay);
-        $doy = $jalaliDate->dayOfYear();
-        $kab = LeapYearChecker::isLeap($jYear) ? 1 : 0;
+            $conversion = $this->converter->gregorianToJalali((int) $gYear, (int) $gMonth, (int) $gDay);
+            $jYear = $conversion->targetYear;
+            $jMonth = $conversion->targetMonth;
+            $jDay = $conversion->targetDay;
 
-        $output = $this->renderFormat(
-            $format,
-            $hourStr,
-            $minuteStr,
-            $secondStr,
-            $jalaliDate,
-            $doy,
-            $kab,
-            (int) $wday,
-            (string) $offset,
-            (string) $tzAbbr,
-            $ts,
-        );
+            $jalaliDate = JalaliDate::fromParts($jYear, $jMonth, $jDay);
+            $doy = $jalaliDate->dayOfYear();
+            $kab = LeapYearChecker::isLeap($jYear) ? 1 : 0;
+
+            $output = $this->renderFormat(
+                $format,
+                $hourStr,
+                $minuteStr,
+                $secondStr,
+                $jalaliDate,
+                $doy,
+                $kab,
+                (int) $wday,
+                (string) $offset,
+                (string) $tzAbbr,
+                $ts,
+            );
+        } finally {
+            \date_default_timezone_set($previousTz);
+        }
 
         return $persianDigits
             ? $this->numberLocalizer->toPersian($output, PersianSeparator::DecimalPersian)
@@ -314,9 +324,16 @@ final class JalaliFormatter implements FormatterInterface
     }
 
     /**
-     * Apply the supplied timezone to PHP's default timezone setting,
-     * preserving the legacy behaviour where a null timezone keeps the
-     * current default and the string "local" skips the override.
+     * Apply the supplied timezone to PHP's default timezone setting.
+     *
+     * When $timezone is null the formatter defaults to Asia/Tehran
+     * (UTC+03:30), matching the behaviour of the original jdf library
+     * where the $time_zone parameter defaulted to 'Asia/Tehran'. The
+     * special string 'local' skips the override and keeps whatever
+     * PHP's current default is.
+     *
+     * The caller is responsible for saving and restoring the previous
+     * timezone around the formatting call.
      *
      * @param \DateTimeZone|string|null $timezone Timezone to apply.
      *
@@ -325,6 +342,7 @@ final class JalaliFormatter implements FormatterInterface
     private function applyTimezone(\DateTimeZone|string|null $timezone): void
     {
         if ($timezone === null) {
+            \date_default_timezone_set('Asia/Tehran');
             return;
         }
         if (is_string($timezone) && $timezone === 'local') {

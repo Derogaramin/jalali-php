@@ -202,12 +202,13 @@ final class Jalali
         \DateTimeZone|string|null $timezone = null,
     ): int {
         $previousTz = \date_default_timezone_get();
-        if ($timezone !== null) {
-            if ($timezone instanceof \DateTimeZone) {
-                \date_default_timezone_set($timezone->getName());
-            } elseif ($timezone !== 'local') {
-                \date_default_timezone_set($timezone === '' ? 'Asia/Tehran' : $timezone);
-            }
+        // Default to Asia/Tehran when no timezone is supplied.
+        if ($timezone === null) {
+            \date_default_timezone_set('Asia/Tehran');
+        } elseif ($timezone instanceof \DateTimeZone) {
+            \date_default_timezone_set($timezone->getName());
+        } elseif ($timezone !== 'local') {
+            \date_default_timezone_set($timezone === '' ? 'Asia/Tehran' : $timezone);
         }
         try {
             $conversion = self::app()->converter()->jalaliToGregorian($year, $month, $day);
