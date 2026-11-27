@@ -97,15 +97,10 @@ final class ApplicationTest extends TestCase
     {
         Jalali::setApplication(null);
         $ts = Jalali::mktime(0, 0, 0, 5, 15, 1403, 'Asia/Tehran');
-        // Verify the produced timestamp decomposes back to 1403/05/15 in Jalali.
-        $jalali = Jalali::toJalali(
-            (int) \date('Y', $ts),
-            (int) \date('n', $ts),
-            (int) \date('j', $ts),
-        );
-        $this->assertSame(1403, $jalali->targetYear);
-        $this->assertSame(5, $jalali->targetMonth);
-        $this->assertSame(15, $jalali->targetDay);
+        // Verify the produced timestamp decomposes back to 1403/05/15
+        // in Jalali. Using Jalali::format() ensures the timezone is
+        // handled correctly regardless of the PHP default.
+        $this->assertSame('1403/05/15', Jalali::format('Y/m/d', $ts, 'Asia/Tehran', false));
     }
 
     public function testFacadeGetDate(): void
