@@ -1,0 +1,47 @@
+{
+    "name": "jalali/jalali",
+    "type": "library",
+    "description": "Pure PHP 8.4 Jalali (Solar Hijri) date and time library built with MVC and Event-Driven Architecture. Zero external dependencies.",
+    "keywords": [
+        "jalali",
+        "shamsi",
+        "persian",
+        "calendar",
+        "date",
+        "iranian",
+        "hijri",
+        "farsi"
+    ],
+    "homepage": "https://github.com/jalali/jalali",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Jalali Library Contributors"
+        }
+    ],
+    "require": {
+        "php": ">=8.4"
+    },
+    "require-dev": {
+        "php": ">=8.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Jalali\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Jalali\\Tests\\": "tests/"
+        }
+    },
+    "bin": [
+        "bin/jalali"
+    ],
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

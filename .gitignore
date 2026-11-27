@@ -1,0 +1,23 @@
+# Build artifacts
+/vendor/
+composer.lock
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+.phpunit.result.cache
+test-results.xml
+
+# Coverage
+coverage/
+*.coverage
+*.clover

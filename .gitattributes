@@ -1,0 +1,15 @@
+# Exclude development files from distribution archives
+/.github
+/.gitattributes
+/.gitignore
+/tests
+/docs
+*.cache
+*.log
+
+# Export only the source tree as the distribution
+.gitattributes export-ignore
+.gitignore export-ignore
+.github export-ignore
+tests export-ignore
+docs export-ignore
